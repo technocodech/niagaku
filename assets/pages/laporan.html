@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS Toko - Laporan</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-store"></i> Toko Makmur</h2>
+                <button class="close-sidebar" id="close-sidebar"><i class="fas fa-times"></i></button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="../index.html"><i class="fas fa-chart-bar"></i> Dashboard</a>
+                <a href="kasir.html"><i class="fas fa-cash-register"></i> Kasir</a>
+                <a href="tambah_barang.html"><i class="fas fa-boxes"></i> Tambah Barang</a>
+                <a href="restok.html"><i class="fas fa-warehouse"></i> Restok</a>
+                <a href="laporan.html" class="active"><i class="fas fa-file-alt"></i> Laporan</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="connection-status" id="connection-status">
+                    <i class="fas fa-circle"></i> <span>Menyambung...</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <button class="toggle-sidebar" id="toggle-sidebar"><i class="fas fa-bars"></i></button>
+                <h1><i class="fas fa-file-alt"></i> Laporan</h1>
+                <div class="navbar-actions">
+                    <button class="btn btn-outline" id="theme-toggle"><i class="fas fa-moon"></i> Tema</button>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <div class="card">
+                    <h3><i class="fas fa-filter"></i> Filter Laporan</h3>
+                    <div class="filter-controls">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="report-period">Periode Laporan</label>
+                                <select id="report-period" class="form-control">
+                                    <option value="today">Hari Ini</option>
+                                    <option value="week">Minggu Ini</option>
+                                    <option value="month">Bulan Ini</option>
+                                    <option value="year">Tahun Ini</option>
+                                    <option value="custom">Custom Tanggal</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="custom-date-range" style="display: none;">
+                                <label>Rentang Tanggal</label>
+                                <div class="form-row">
+                                    <input type="date" id="start-date" class="form-control">
+                                    <input type="date" id="end-date" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn-primary" id="generate-report">
+                                <i class="fas fa-chart-bar"></i> Generate Laporan
+                            </button>
+                            <button class="btn btn-success" id="download-pdf">
+                                <i class="fas fa-download"></i> Download PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-chart-line"></i> Grafik Penjualan</h3>
+                    <canvas id="sales-chart"></canvas>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-table"></i> Data Transaksi</h3>
+                    <div class="summary-cards">
+                        <div class="card">
+                            <div class="card-icon income">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div class="card-info">
+                                <h3>Total Pendapatan</h3>
+                                <p id="total-income">Rp 0</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon transactions">
+                                <i class="fas fa-receipt"></i>
+                            </div>
+                            <div class="card-info">
+                                <h3>Total Transaksi</h3>
+                                <p id="total-transactions">0</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-icon products">
+                                <i class="fas fa-box-open"></i>
+                            </div>
+                            <div class="card-info">
+                                <h3>Barang Terjual</h3>
+                                <p id="total-items">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No Transaksi</th>
+                                    <th>Tanggal</th>
+                                    <th>Total</th>
+                                    <th>Tunai</th>
+                                    <th>Kembali</th>
+                                    <th>Detail</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-transactions">
+                                <!-- Data transaksi akan dimuat di sini -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="loading-transactions" class="loading">
+                        <div class="spinner"></div>
+                        <p>Memuat data transaksi...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Overlay for mobile sidebar -->
+        <div class="overlay" id="overlay"></div>
+    </div>
+
+    <!-- Transaction Detail Modal -->
+    <div class="modal" id="detail-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-receipt"></i> Detail Transaksi</h3>
+                <button class="btn btn-icon btn-outline" id="close-detail">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="detail-content">
+                    <!-- Detail transaksi akan dimuat di sini -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="close-detail-btn">Tutup</button>
+                <button class="btn btn-primary" id="print-detail">Print Struk</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/laporan.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS Toko - Restok</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-store"></i> Toko Makmur</h2>
+                <button class="close-sidebar" id="close-sidebar"><i class="fas fa-times"></i></button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="../index.html"><i class="fas fa-chart-bar"></i> Dashboard</a>
+                <a href="kasir.html"><i class="fas fa-cash-register"></i> Kasir</a>
+                <a href="tambah_barang.html"><i class="fas fa-boxes"></i> Tambah Barang</a>
+                <a href="restok.html" class="active"><i class="fas fa-warehouse"></i> Restok</a>
+                <a href="laporan.html"><i class="fas fa-file-alt"></i> Laporan</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="connection-status" id="connection-status">
+                    <i class="fas fa-circle"></i> <span>Menyambung...</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <button class="toggle-sidebar" id="toggle-sidebar"><i class="fas fa-bars"></i></button>
+                <h1><i class="fas fa-warehouse"></i> Restok Barang</h1>
+                <div class="navbar-actions">
+                    <button class="btn btn-outline" id="theme-toggle"><i class="fas fa-moon"></i> Tema</button>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <div class="card">
+                    <h3><i class="fas fa-plus-square"></i> Form Restok Barang</h3>
+                    <form id="form-restok">
+                        <div class="form-group">
+                            <label for="product-select">Pilih Barang *</label>
+                            <select id="product-select" class="form-control" required>
+                                <option value="">Cari atau pilih barang...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="current-stock">Stok Saat Ini</label>
+                                <input type="number" id="current-stock" class="form-control" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="restock-quantity">Jumlah Restok *</label>
+                                <input type="number" id="restock-quantity" class="form-control" min="1" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="restock-note">Catatan (Opsional)</label>
+                            <textarea id="restock-note" class="form-control" rows="3" placeholder="Contoh: Restok dari supplier ABC"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="btn btn-outline">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Simpan Restok
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-history"></i> Riwayat Restok</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Barang</th>
+                                    <th>Stok Lama</th>
+                                    <th>Stok Baru</th>
+                                    <th>Perubahan</th>
+                                    <th>Catatan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-restok">
+                                <!-- Data restok akan dimuat di sini -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="loading-restok" class="loading">
+                        <div class="spinner"></div>
+                        <p>Memuat riwayat restok...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Overlay for mobile sidebar -->
+        <div class="overlay" id="overlay"></div>
+    </div>
+
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/restok.js"></script>
+</body>
+</html>

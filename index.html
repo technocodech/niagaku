@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS Toko - Dashboard</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-store"></i> Toko Makmur</h2>
+                <button class="close-sidebar" id="close-sidebar"><i class="fas fa-times"></i></button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="active"><i class="fas fa-chart-bar"></i> Dashboard</a>
+                <a href="pages/kasir.html"><i class="fas fa-cash-register"></i> Kasir</a>
+                <a href="pages/tambah_barang.html"><i class="fas fa-boxes"></i> Tambah Barang</a>
+                <a href="pages/restok.html"><i class="fas fa-warehouse"></i> Restok</a>
+                <a href="pages/laporan.html"><i class="fas fa-file-alt"></i> Laporan</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="connection-status" id="connection-status">
+                    <i class="fas fa-circle"></i> <span>Menyambung...</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <button class="toggle-sidebar" id="toggle-sidebar"><i class="fas fa-bars"></i></button>
+                <h1>Dashboard</h1>
+                <div class="navbar-actions">
+                    <button class="btn btn-outline" id="theme-toggle"><i class="fas fa-moon"></i> Tema</button>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard">
+                <!-- Summary Cards -->
+                <div class="summary-cards">
+                    <div class="card">
+                        <div class="card-icon income">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>Pendapatan Hari Ini</h3>
+                            <p id="today-income">Rp 0</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon transactions">
+                            <i class="fas fa-receipt"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>Total Transaksi</h3>
+                            <p id="today-transactions">0</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon products">
+                            <i class="fas fa-box-open"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>Total Barang</h3>
+                            <p id="total-products">0</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon low-stock">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>Stok Menipis</h3>
+                            <p id="low-stock-count">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts">
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-line"></i> Grafik Pendapatan 7 Hari Terakhir</h3>
+                        <canvas id="income-chart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-pie"></i> Stok Menipis</h3>
+                        <div class="low-stock-list" id="low-stock-list">
+                            <!-- Daftar barang stok menipis akan dimuat di sini -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="recent-transactions">
+                    <h3><i class="fas fa-history"></i> Transaksi Terakhir</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No Transaksi</th>
+                                    <th>Tanggal</th>
+                                    <th>Total</th>
+                                    <th>Tunai</th>
+                                    <th>Kembali</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-transactions">
+                                <!-- Data transaksi akan dimuat di sini -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Overlay for mobile sidebar -->
+        <div class="overlay" id="overlay"></div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>
